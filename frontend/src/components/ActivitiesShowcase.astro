@@ -1,0 +1,538 @@
+---
+import { INITIAL_ACTIVITIES } from "../data/foundation";
+
+const pbUrl = import.meta.env.PUBLIC_POCKETBASE_URL || "http://127.0.0.1:8090";
+const featured = INITIAL_ACTIVITIES[0];
+const older = INITIAL_ACTIVITIES.slice(1);
+---
+
+<section id="actividades" class="py-16 sm:py-20 bg-white border-y border-ocean-950/10">
+  <div
+    id="activities-root"
+    class="max-w-6xl mx-auto px-4 sm:px-6"
+    data-pb-url={pbUrl}
+    data-initial-activities={JSON.stringify(INITIAL_ACTIVITIES)}
+  >
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-500 bg-pink-100 px-3 py-1 rounded-full">
+          Última actividad publicada
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-950 mt-3 tracking-tight">
+          Noticias y Actividades
+        </h2>
+        <p class="text-ocean-900/75 mt-2 max-w-2xl">
+          Nuestra actividad más reciente aparece destacada en grande. Pincha cualquier foto para ver la galería completa.
+        </p>
+      </div>
+    </div>
+
+    <!-- ACTIVIDAD DESTACADA (LA ÚLTIMA PUBLICADA — EN GRANDE) -->
+    <div id="featured-activity-slot">
+      <article class="p-[2px] rounded-3xl brand-arc-gradient shadow-lg">
+        <div class="rounded-[22px] bg-white p-6 sm:p-8 lg:p-10">
+          <div class="grid gap-8 lg:grid-cols-12 items-start">
+            <!-- Historia / Leyenda -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
+                <span class="px-3 py-1 rounded-full bg-coral-500/12 text-coral-600">{featured.category}</span>
+                <span class="text-ocean-900/60">{featured.dateLabel}</span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-ocean-950 leading-tight">
+                {featured.title}
+              </h3>
+
+              <p class="text-xs font-semibold text-ocean-700">{featured.location}</p>
+
+              <div class="space-y-3 text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed">
+                {featured.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+
+              {featured.highlightQuote && (
+                <blockquote class="rounded-2xl bg-violet-100/75 border-l-4 border-violet-600 px-4 py-3 text-sm font-bold text-ocean-950">
+                  {featured.highlightQuote}
+                </blockquote>
+              )}
+
+              {featured.afterHighlight && (
+                <p class="text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed">
+                  {featured.afterHighlight}
+                </p>
+              )}
+
+              {featured.closingQuote && (
+                <p class="text-sm sm:text-[15px] font-extrabold text-ocean-950 leading-relaxed">
+                  {featured.closingQuote}
+                </p>
+              )}
+            </div>
+
+            <!-- Collage de fotos de la última actividad -->
+            <div class="lg:col-span-6">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                {featured.images.slice(0, 6).map((imgUrl, idx) => {
+                  const isFirst = idx === 0;
+                  const isLastVisible = idx === 5 && featured.images.length > 6;
+                  const remaining = featured.images.length - 6;
+                  return (
+                    <button
+                      type="button"
+                      data-open-gallery={featured.id}
+                      data-photo-index={idx}
+                      aria-label={`Ver foto ${idx + 1} de ${featured.images.length} de ${featured.title}`}
+                      class:list={[
+                        "group relative rounded-2xl overflow-hidden bg-sand-100 focus-visible:ring-4 focus-visible:ring-violet-600",
+                        isFirst ? "col-span-2 row-span-2 aspect-[4/3] sm:aspect-auto sm:h-full min-h-[260px]" : "aspect-square",
+                      ]}
+                    >
+                      <img
+                        src={imgUrl}
+                        alt={`${featured.title} — foto ${idx + 1}`}
+                        loading={isFirst ? "eager" : "lazy"}
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      {isLastVisible && (
+                        <div class="absolute inset-0 bg-ocean-950/70 flex flex-col items-center justify-center text-white p-2">
+                          <span class="text-2xl font-extrabold">+{remaining}</span>
+                          <span class="text-xs font-semibold">fotos más</span>
+                        </div>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {featured.images.length > 0 && (
+                <div class="mt-4 flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-ocean-900/65">
+                    {featured.images.length} fotos en esta actividad
+                  </span>
+                  <button
+                    type="button"
+                    data-open-gallery={featured.id}
+                    data-photo-index="0"
+                    class="text-sm font-bold text-ocean-700 hover:text-violet-600 underline underline-offset-4"
+                  >
+                    Ver todas las fotos →
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- RESTO DE ACTIVIDADES (MISMO BLOQUE UNIFICADO) -->
+    <div id="older-activities-grid" class="mt-6 grid gap-6 md:grid-cols-3">
+      {older.map((item) => (
+        <article class="bg-sand-50 rounded-2xl border border-ocean-950/10 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
+          <div>
+            {item.images[0] && (
+              <button
+                type="button"
+                data-open-gallery={item.id}
+                data-photo-index="0"
+                aria-label={`Ver galería de ${item.title}`}
+                class="group relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-4 block bg-sand-100"
+              >
+                <img
+                  src={item.images[0]}
+                  alt={item.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                {item.images.length > 1 && (
+                  <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-ocean-950/80 text-white text-xs font-bold backdrop-blur-xs">
+                    +{item.images.length - 1} fotos
+                  </span>
+                )}
+              </button>
+            )}
+            <div class="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
+              <span class="text-ocean-700 bg-ocean-100 px-2.5 py-1 rounded-full">{item.category}</span>
+              <span class="text-ocean-900/60">{item.dateLabel}</span>
+            </div>
+            <h4 class="text-lg font-extrabold text-ocean-950 mt-3 leading-snug">{item.title}</h4>
+            <p class="text-xs font-semibold text-ocean-900/65 mt-1">{item.location}</p>
+            <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed">{item.summary}</p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-ocean-950/10 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              data-select-featured={item.id}
+              class="text-xs font-extrabold text-violet-600 hover:text-ocean-950 underline underline-offset-4"
+            >
+              Leer historia completa
+            </button>
+            {item.images.length > 0 && (
+              <button
+                type="button"
+                data-open-gallery={item.id}
+                data-photo-index="0"
+                class="text-xs font-bold text-ocean-700 hover:text-violet-600"
+              >
+                Ver {item.images.length} fotos →
+              </button>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX ACCESIBLE CON NAVEGACIÓN ANTERIOR / SIGUIENTE -->
+<div
+  id="activity-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="alb-title"
+  class="fixed inset-0 z-50 hidden bg-ocean-950/92 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center"
+>
+  <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl">
+    <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-ocean-950/10 bg-sand-50">
+      <div class="min-w-0">
+        <h3 id="alb-title" class="text-sm sm:text-base font-extrabold text-ocean-950 truncate"></h3>
+        <p id="alb-counter" class="text-xs font-semibold text-ocean-900/65"></p>
+      </div>
+      <button
+        id="alb-close"
+        type="button"
+        aria-label="Cerrar galería"
+        class="w-9 h-9 rounded-full bg-ocean-950 text-white hover:bg-coral-600 flex items-center justify-center font-bold shrink-0"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="relative bg-ocean-950 flex items-center justify-center h-[65vh] max-h-[620px]">
+      <button
+        id="alb-prev"
+        type="button"
+        aria-label="Foto anterior"
+        class="absolute left-3 z-10 w-11 h-11 rounded-full bg-white/90 text-ocean-950 hover:bg-white shadow-lg flex items-center justify-center font-extrabold text-xl"
+      >
+        ‹
+      </button>
+
+      <img
+        id="alb-img"
+        src=""
+        alt=""
+        class="max-w-full max-h-full object-contain select-none"
+      />
+
+      <button
+        id="alb-next"
+        type="button"
+        aria-label="Foto siguiente"
+        class="absolute right-3 z-10 w-11 h-11 rounded-full bg-white/90 text-ocean-950 hover:bg-white shadow-lg flex items-center justify-center font-extrabold text-xl"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface ActivityItem {
+    id: string;
+    title: string;
+    category: string;
+    dateLabel: string;
+    location: string;
+    summary: string;
+    paragraphs: string[];
+    highlightQuote?: string;
+    afterHighlight?: string;
+    closingQuote?: string;
+    images: string[];
+  }
+
+  const root = document.getElementById("activities-root") as HTMLElement | null;
+  const featuredSlot = document.getElementById("featured-activity-slot");
+  const olderGrid = document.getElementById("older-activities-grid");
+
+  const lightbox = document.getElementById("activity-lightbox");
+  const albImg = document.getElementById("alb-img") as HTMLImageElement | null;
+  const albTitle = document.getElementById("alb-title");
+  const albCounter = document.getElementById("alb-counter");
+  const albClose = document.getElementById("alb-close");
+  const albPrev = document.getElementById("alb-prev");
+  const albNext = document.getElementById("alb-next");
+
+  if (root) {
+    const pbUrl = root.dataset.pbUrl || "http://127.0.0.1:8090";
+    let activities: ActivityItem[] = JSON.parse(root.dataset.initialActivities || "[]");
+    let currentGallery: ActivityItem | null = null;
+    let currentIndex = 0;
+
+    function updateLightbox() {
+      if (!currentGallery || !albImg || !albTitle || !albCounter) return;
+      const imgs = currentGallery.images;
+      if (imgs.length === 0) return;
+      currentIndex = (currentIndex + imgs.length) % imgs.length;
+      albImg.src = imgs[currentIndex];
+      albImg.alt = `${currentGallery.title} — foto ${currentIndex + 1}`;
+      albTitle.textContent = currentGallery.title;
+      albCounter.textContent = `Foto ${currentIndex + 1} de ${imgs.length}`;
+    }
+
+    function openGallery(activityId: string, startIndex = 0) {
+      const found = activities.find((a) => a.id === activityId);
+      if (!found || found.images.length === 0 || !lightbox) return;
+      currentGallery = found;
+      currentIndex = startIndex;
+      updateLightbox();
+      lightbox.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      albClose?.focus();
+    }
+
+    function closeGallery() {
+      if (!lightbox) return;
+      lightbox.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function bindGalleryButtons(scope: ParentNode) {
+      scope.querySelectorAll<HTMLButtonElement>("[data-open-gallery]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.openGallery || "";
+          const idx = Number(btn.dataset.photoIndex || 0);
+          openGallery(id, idx);
+        });
+      });
+
+      scope.querySelectorAll<HTMLButtonElement>("[data-select-featured]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.selectFeatured || "";
+          const chosen = activities.find((a) => a.id === id);
+          if (!chosen) return;
+          const reordered = [chosen, ...activities.filter((a) => a.id !== id)];
+          renderLiveActivities(reordered);
+          featuredSlot?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    albClose?.addEventListener("click", closeGallery);
+    albPrev?.addEventListener("click", () => {
+      currentIndex -= 1;
+      updateLightbox();
+    });
+    albNext?.addEventListener("click", () => {
+      currentIndex += 1;
+      updateLightbox();
+    });
+    lightbox?.addEventListener("click", (ev) => {
+      if (ev.target === lightbox) closeGallery();
+    });
+    window.addEventListener("keydown", (ev) => {
+      if (!lightbox || lightbox.classList.contains("hidden")) return;
+      if (ev.key === "Escape") closeGallery();
+      if (ev.key === "ArrowLeft") {
+        currentIndex -= 1;
+        updateLightbox();
+      }
+      if (ev.key === "ArrowRight") {
+        currentIndex += 1;
+        updateLightbox();
+      }
+    });
+
+    bindGalleryButtons(root);
+
+    function escapeHtml(str: string): string {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatSafeParagraph(str: string): string {
+      const escaped = escapeHtml(str);
+      // Permite **negrita** y *cursiva* (estilo WhatsApp/Markdown) de forma 100% segura
+      return escaped
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-ocean-950">$1</strong>')
+        .replace(/\*(.+?)\*/g, '<strong class="font-bold text-ocean-950">$1</strong>')
+        .replace(/_(.+?)_/g, '<em class="italic">$1</em>');
+    }
+
+    function renderLiveActivities(liveList: ActivityItem[]) {
+      if (!featuredSlot || !olderGrid || liveList.length === 0) return;
+      const [first, ...rest] = liveList;
+
+      const photosHtml = first.images.length
+        ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            ${first.images
+              .slice(0, 6)
+              .map((imgUrl, idx) => {
+                const isFirst = idx === 0;
+                const isLast = idx === 5 && first.images.length > 6;
+                const remaining = first.images.length - 6;
+                return `
+                  <button
+                    type="button"
+                    data-open-gallery="${first.id}"
+                    data-photo-index="${idx}"
+                    class="group relative rounded-2xl overflow-hidden bg-sand-100 ${
+                      isFirst ? "col-span-2 row-span-2 aspect-[4/3] sm:aspect-auto sm:h-full min-h-[260px]" : "aspect-square"
+                    }"
+                  >
+                    <img src="${imgUrl}" alt="${escapeHtml(first.title)} — foto ${idx + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    ${
+                      isLast
+                        ? `<div class="absolute inset-0 bg-ocean-950/70 flex flex-col items-center justify-center text-white p-2">
+                             <span class="text-2xl font-extrabold">+${remaining}</span>
+                             <span class="text-xs font-semibold">fotos más</span>
+                           </div>`
+                        : ""
+                    }
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-ocean-900/65">${first.images.length} fotos en esta actividad</span>
+            <button type="button" data-open-gallery="${first.id}" data-photo-index="0" class="text-sm font-bold text-ocean-700 hover:text-violet-600 underline underline-offset-4">
+              Ver todas las fotos →
+            </button>
+          </div>`
+        : "";
+
+      const bodyHtml = first.paragraphs
+        .map((p) =>
+          p.startsWith("> ")
+            ? `<blockquote class="rounded-2xl bg-violet-100/75 border-l-4 border-violet-600 px-4 py-3 text-sm font-bold text-ocean-950">${formatSafeParagraph(p.slice(2))}</blockquote>`
+            : `<p>${formatSafeParagraph(p)}</p>`
+        )
+        .join("");
+
+      const highlightHtml = first.highlightQuote
+        ? `<blockquote class="rounded-2xl bg-violet-100/75 border-l-4 border-violet-600 px-4 py-3 text-sm font-bold text-ocean-950">${escapeHtml(first.highlightQuote)}</blockquote>`
+        : "";
+
+      const afterHighlightHtml = first.afterHighlight
+        ? `<p class="text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed">${escapeHtml(first.afterHighlight)}</p>`
+        : "";
+
+      const closingHtml = first.closingQuote
+        ? `<p class="text-sm sm:text-[15px] font-extrabold text-ocean-950 leading-relaxed">${escapeHtml(first.closingQuote)}</p>`
+        : "";
+
+      featuredSlot.innerHTML = `
+        <article class="p-[2px] rounded-3xl brand-arc-gradient shadow-lg">
+          <div class="rounded-[22px] bg-white p-6 sm:p-8 lg:p-10">
+            <div class="grid gap-8 lg:grid-cols-12 items-start">
+              <div class="${first.images.length ? "lg:col-span-6" : "lg:col-span-12"} space-y-4">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
+                  <span class="px-3 py-1 rounded-full bg-coral-500/12 text-coral-600">${escapeHtml(first.category)}</span>
+                  <span class="text-ocean-900/60">${escapeHtml(first.dateLabel)}</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-ocean-950 leading-tight">${escapeHtml(first.title)}</h3>
+                ${first.location ? `<p class="text-xs font-semibold text-ocean-700">${escapeHtml(first.location)}</p>` : ""}
+                <div class="space-y-3 text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed">${bodyHtml}</div>
+                ${highlightHtml}
+                ${afterHighlightHtml}
+                ${closingHtml}
+              </div>
+              ${first.images.length ? `<div class="lg:col-span-6">${photosHtml}</div>` : ""}
+            </div>
+          </div>
+        </article>
+      `;
+
+      olderGrid.innerHTML = rest
+        .map((item) => {
+          const cover = item.images[0]
+            ? `<button type="button" data-open-gallery="${item.id}" data-photo-index="0" class="group relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-4 block bg-sand-100">
+                 <img src="${item.images[0]}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                 ${item.images.length > 1 ? `<span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-ocean-950/80 text-white text-xs font-bold">+${item.images.length - 1} fotos</span>` : ""}
+               </button>`
+            : "";
+          return `
+            <article class="bg-sand-50 rounded-2xl border border-ocean-950/10 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
+              <div>
+                ${cover}
+                <div class="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
+                  <span class="text-ocean-700 bg-ocean-100 px-2.5 py-1 rounded-full">${escapeHtml(item.category)}</span>
+                  <span class="text-ocean-900/60">${escapeHtml(item.dateLabel)}</span>
+                </div>
+                <h4 class="text-lg font-extrabold text-ocean-950 mt-3 leading-snug">${escapeHtml(item.title)}</h4>
+                ${item.location ? `<p class="text-xs font-semibold text-ocean-900/65 mt-1">${escapeHtml(item.location)}</p>` : ""}
+                <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed">${escapeHtml(item.summary)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ocean-950/10 flex items-center justify-between gap-2">
+                <button type="button" data-select-featured="${item.id}" class="text-xs font-extrabold text-violet-600 hover:text-ocean-950 underline underline-offset-4">
+                  Leer historia completa
+                </button>
+                ${item.images.length > 0 ? `<button type="button" data-open-gallery="${item.id}" data-photo-index="0" class="text-xs font-bold text-ocean-700 hover:text-violet-600">Ver ${item.images.length} fotos →</button>` : ""}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      bindGalleryButtons(root!);
+    }
+
+    // Cargar actividades publicadas desde PocketBase (la más nueva aparece automáticamente en grande arriba)
+    (async () => {
+      try {
+        const res = await fetch(`${pbUrl}/api/collections/news/records?sort=-created&perPage=12`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data.items) || data.items.length === 0) return;
+
+        const liveMapped: ActivityItem[] = data.items.map((item: any) => {
+          const imgs: string[] = Array.isArray(item.images)
+            ? item.images.map((f: string) => `${pbUrl}/api/files/${item.collectionId}/${item.id}/${f}?thumb=1200x0`)
+            : [];
+          const rawText = item.content
+            ? String(item.content)
+                .replace(/<\/p>/gi, "\n")
+                .replace(/<br\s*\/?>/gi, "\n")
+                .replace(/<[^>]+>/g, "")
+            : item.summary || "";
+          const paragraphs = rawText
+            .split(/\n+/)
+            .map((s: string) => s.trim())
+            .filter(Boolean);
+          const dateLabel = item.event_date
+            ? new Date(item.event_date).toLocaleDateString("es-CL", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })
+            : "Reciente";
+
+          return {
+            id: item.id,
+            title: item.title || "Actividad Olas de Cambio",
+            category: item.category || "actividad",
+            dateLabel,
+            location: item.location || "Los Vilos",
+            summary: item.summary || paragraphs[0] || "",
+            paragraphs: paragraphs.length ? paragraphs : [item.summary || ""],
+            images: imgs,
+          };
+        });
+
+        // Combina las publicaciones en vivo de PocketBase arriba y mantiene las base abajo si hay pocas
+        const merged = [...liveMapped, ...activities.filter((a) => !liveMapped.some((l) => l.title === a.title))];
+        activities = merged;
+        renderLiveActivities(merged);
+      } catch {
+        // Si PocketBase está apagado, se muestra directamente el contenido inicial con las 13 fotos de Navidad
+      }
+    })();
+  }
+</script>

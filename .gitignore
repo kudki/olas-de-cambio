@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+frontend/dist/
+frontend/.astro/
+
+# Environment
+.env
+*.env.local
+
+# PocketBase runtime data & binary
+backend/pb_data/
+backend/pocketbase.exe
+backend/pocketbase
+backend/CHANGELOG.md
+backend/LICENSE.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

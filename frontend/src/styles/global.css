@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta oficial extraída del logo de Fundación Olas de Cambio */
+  --color-ocean-950: #0d1333;   /* Azul marino profundo de las figuras del logo */
+  --color-ocean-900: #1b244a;   /* Tinta principal para títulos */
+  --color-ocean-700: #2563eb;   /* Azul vibrante ("OL") */
+  --color-ocean-100: #eff4ff;   /* Azul suave para fondos de etiquetas */
+
+  --color-violet-600: #7c3aed;  /* Violeta ("AS") */
+  --color-violet-100: #f3ecff;
+
+  --color-pink-500: #f45b9a;    /* Rosa del arco izquierdo y "DE" */
+  --color-pink-100: #fef0f6;
+
+  --color-coral-500: #ec5b69;   /* Coral cálido ("CA") */
+  --color-coral-600: #d94354;   /* Coral hover con alto contraste */
+
+  --color-amber-500: #f4b728;   /* Amarillo/dorado del arco derecho y "O" */
+  --color-amber-400: #f7c948;
+
+  --color-sand-50: #faf9fc;     /* Fondo claro neutro acorde al círculo del logo */
+  --color-sand-100: #f1eff6;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-sand-50);
+    color: var(--color-ocean-950);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-violet-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.brand-arc-gradient {
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 28%, #f45b9a 56%, #f58220 82%, #f4b728 100%);
+}
+
+.brand-text-gradient {
+  background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 38%, #e14b86 72%, #e67e22 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================
+   MODO OSCURO (activado con clase .dark en <html>)
+   Paleta nocturna armónica basada en el azul marino del logo
+   ========================================================= */
+html.dark {
+  color-scheme: dark;
+  background-color: #090d24;
+  color: #f1f5ff;
+}
+
+html.dark body {
+  background-color: #090d24;
+  color: #f1f5ff;
+}
+
+html.dark .bg-sand-50 {
+  background-color: #0e1430;
+}
+
+html.dark .bg-sand-100 {
+  background-color: #172047;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #131a3a;
+}
+
+/* Mantener fondo blanco solo en el marco del logo para preservar el contraste de las figuras oscuras */
+html.dark .logo-light-surface {
+  background-color: #ffffff;
+}
+
+html.dark .text-ocean-950 {
+  color: #f4f7ff;
+}
+
+html.dark .text-ocean-900,
+html.dark .text-ocean-900\/85,
+html.dark .text-ocean-900\/80,
+html.dark .text-ocean-900\/75 {
+  color: #cbd5f0;
+}
+
+html.dark .text-ocean-900\/65,
+html.dark .text-ocean-900\/60 {
+  color: #9aa7cc;
+}
+
+html.dark .text-ocean-700 {
+  color: #60a5fa;
+}
+
+html.dark .text-violet-600 {
+  color: #b794f4;
+}
+
+html.dark .text-coral-600 {
+  color: #fb7185;
+}
+
+html.dark .text-pink-500 {
+  color: #f472b6;
+}
+
+html.dark .bg-ocean-100,
+html.dark .bg-ocean-100\/80 {
+  background-color: rgba(37, 99, 235, 0.2);
+}
+
+html.dark .bg-violet-100,
+html.dark .bg-violet-100\/80,
+html.dark .bg-violet-100\/75 {
+  background-color: rgba(124, 58, 237, 0.22);
+}
+
+html.dark .bg-pink-100,
+html.dark .bg-pink-100\/80 {
+  background-color: rgba(244, 91, 154, 0.2);
+}
+
+html.dark .bg-amber-500\/12 {
+  background-color: rgba(244, 183, 40, 0.16);
+}
+
+html.dark .border-ocean-950\/10,
+html.dark .border-ocean-950\/15,
+html.dark .border-ocean-950\/20 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .brand-text-gradient {
+  background: linear-gradient(90deg, #60a5fa 0%, #c084fc 38%, #f472b6 72%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #0e1430;
+  color: #f4f7ff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

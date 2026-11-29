@@ -1,0 +1,586 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const pbUrl = import.meta.env.PUBLIC_POCKETBASE_URL || "http://127.0.0.1:8090";
+
+const EMOJIS = [
+  { char: "🌊", label: "Ola" },
+  { char: "💙", label: "Corazón azul" },
+  { char: "❤️", label: "Corazón rojo" },
+  { char: "✨", label: "Destellos" },
+  { char: "🧩", label: "Inclusión" },
+  { char: "🤝", label: "Comunidad" },
+  { char: "🏄‍♂️", label: "Surf" },
+  { char: "🌱", label: "Planta" },
+  { char: "♻️", label: "Reciclaje" },
+  { char: "🌍", label: "Planeta" },
+  { char: "🎬", label: "Cine inclusivo" },
+  { char: "🎉", label: "Celebración" },
+  { char: "🌈", label: "Diversidad" },
+  { char: "🇨🇱", label: "Chile" },
+  { char: "🎅", label: "Navidad" },
+  { char: "📸", label: "Fotos" },
+];
+---
+
+<Layout title="Panel de Publicación — Fundación Olas de Cambio">
+  <section class="py-10 sm:py-14">
+    <div id="admin-app" class="max-w-4xl mx-auto px-4 sm:px-6" data-pb-url={pbUrl}>
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-violet-600 bg-violet-100 px-3 py-1 rounded-full">
+            Administración · Olas de Cambio
+          </span>
+          <h1 class="text-3xl font-extrabold text-ocean-950 mt-2">Publicar Actividades y Noticias</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="/" class="text-sm font-bold text-ocean-700 hover:text-violet-600 underline underline-offset-4">
+            ← Volver a la página
+          </a>
+          <button
+            id="btn-logout"
+            type="button"
+            class="hidden px-4 py-2 rounded-full bg-sand-100 text-ocean-950 text-xs font-bold hover:bg-coral-500 hover:text-white transition-colors"
+          >
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+
+      <!-- LOGIN ADMINISTRADOR -->
+      <div id="login-card" class="bg-white rounded-3xl border border-ocean-950/10 p-6 sm:p-8 shadow-sm max-w-md mx-auto">
+        <h2 class="text-xl font-extrabold text-ocean-950">Ingresar como administrador</h2>
+        <p class="text-sm text-ocean-900/75 mt-1">
+          Usa el correo y contraseña de administrador que creaste en PocketBase (<code class="text-xs bg-sand-100 px-1.5 py-0.5 rounded">/_/</code>).
+        </p>
+
+        <form id="login-form" class="mt-5 space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-bold uppercase tracking-wider text-ocean-900/80 mb-1">
+              Correo administrador
+            </label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              placeholder="admin@olasdecambio.cl"
+              class="w-full rounded-xl border border-ocean-950/20 px-4 py-2.5 text-sm bg-sand-50 focus:bg-white"
+            />
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-ocean-900/80 mb-1">
+              Contraseña
+            </label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              class="w-full rounded-xl border border-ocean-950/20 px-4 py-2.5 text-sm bg-sand-50 focus:bg-white"
+            />
+          </div>
+
+          <p id="login-error" class="hidden text-xs font-bold text-coral-600 bg-pink-100 px-3 py-2 rounded-lg"></p>
+
+          <button
+            type="submit"
+            class="w-full py-3 rounded-full bg-ocean-950 text-white font-bold text-sm hover:bg-violet-600 transition-colors"
+          >
+            Entrar al panel
+          </button>
+        </form>
+      </div>
+
+      <!-- ESTUDIO DE PUBLICACIÓN -->
+      <div id="studio-panel" class="hidden space-y-10">
+        <form id="activity-form" class="bg-white rounded-3xl border border-ocean-950/10 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex items-center justify-between gap-2 border-b border-ocean-950/10 pb-4">
+            <h2 class="text-xl font-extrabold text-ocean-950">Nueva actividad o noticia</h2>
+            <span class="text-xs font-semibold text-ocean-700 bg-ocean-100 px-3 py-1 rounded-full">
+              Se mostrará en grande arriba
+            </span>
+          </div>
+
+          <!-- Título -->
+          <div>
+            <label for="act-title" class="block text-xs font-bold uppercase tracking-wider text-ocean-900/80 mb-1">
+              Título de la actividad *
+            </label>
+            <input
+              id="act-title"
+              type="text"
+              required
+              placeholder="Ej: 🌊 Jornada de Surf Adaptado en Los Vilos"
+              class="w-full rounded-xl border border-ocean-950/20 px-4 py-3 text-base font-semibold bg-sand-50 focus:bg-white"
+            />
+          </div>
+
+          <!-- Categoría, Fecha y Lugar -->
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div>
+              <label for="act-category" class="block text-xs font-bold uppercase tracking-wider text-ocean-900/80 mb-1">
+                Categoría
+              </label>
+              <select
+                id="act-category"
+                class="w-full rounded-xl border border-ocean-950/20 px-3.5 py-2.5 text-sm bg-sand-50 focus:bg-white"
+              >
+                <option value="actividad">Actividad</option>
+                <option value="taller">Taller</option>
+                <option value="comunidad">Comunidad</option>
+                <option value="noticia">Noticia</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="act-date" class="block text-xs font-bold uppercase tracking-wider text-ocean-900/80 mb-1">
+                Fecha
+              </label>
+              <input
+                id="act-date"
+                type="date"
+                class="w-full rounded-xl border border-ocean-950/20 px-3.5 py-2.5 text-sm bg-sand-50 focus:bg-white"
+              />
+            </div>
+
+            <div>
+              <label for="act-location" class="block text-xs font-bold uppercase tracking-wider text-ocean-900/80 mb-1">
+                Lugar
+              </label>
+              <input
+                id="act-location"
+                type="text"
+                value="Los Vilos, Región de Coquimbo"
+                class="w-full rounded-xl border border-ocean-950/20 px-3.5 py-2.5 text-sm bg-sand-50 focus:bg-white"
+              />
+            </div>
+          </div>
+
+          <!-- Barra de edición y emoticones atingentes -->
+          <div>
+            <label for="act-content" class="block text-xs font-bold uppercase tracking-wider text-ocean-900/80 mb-2">
+              Relato / Leyenda de la actividad *
+            </label>
+
+            <div class="rounded-t-2xl border border-b-0 border-ocean-950/20 bg-sand-50 p-3 space-y-2.5">
+              <!-- Herramientas de formato -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-format="bold"
+                  class="px-3 py-1.5 rounded-lg bg-white border border-ocean-950/15 text-xs font-extrabold hover:bg-violet-100"
+                  title="Poner texto seleccionado en negrita"
+                >
+                  Negrita (B)
+                </button>
+                <button
+                  type="button"
+                  data-format="italic"
+                  class="px-3 py-1.5 rounded-lg bg-white border border-ocean-950/15 text-xs italic font-semibold hover:bg-violet-100"
+                  title="Poner texto seleccionado en cursiva"
+                >
+                  Cursiva (I)
+                </button>
+                <button
+                  type="button"
+                  data-format="quote"
+                  class="px-3 py-1.5 rounded-lg bg-white border border-ocean-950/15 text-xs font-bold text-violet-600 hover:bg-violet-100"
+                  title="Destacar frase en recuadro"
+                >
+                  ❝ Frase destacada
+                </button>
+              </div>
+
+              <!-- Paleta de emoticones atingentes -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-ocean-950/10">
+                <span class="text-[11px] font-bold text-ocean-900/60 mr-1">Emoticones:</span>
+                {EMOJIS.map((em) => (
+                  <button
+                    type="button"
+                    data-emoji={em.char}
+                    title={em.label}
+                    aria-label={`Insertar ${em.label}`}
+                    class="w-8 h-8 rounded-lg bg-white border border-ocean-950/10 hover:bg-violet-100 hover:scale-110 transition-transform text-base flex items-center justify-center"
+                  >
+                    {em.char}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <textarea
+              id="act-content"
+              rows="8"
+              required
+              placeholder="Escribe aquí la historia de la actividad. Puedes usar los botones de arriba para negrita, frases destacadas y emoticones..."
+              class="w-full rounded-b-2xl border border-ocean-950/20 px-4 py-3 text-sm leading-relaxed bg-white"
+            ></textarea>
+            <p class="text-xs text-ocean-900/60 mt-1">
+              Tip: separa los párrafos con Enter. El primer párrafo se usará automáticamente como resumen en la tarjeta.
+            </p>
+          </div>
+
+          <!-- Subida múltiple de fotos con compresión WebP automática -->
+          <div>
+            <label for="act-photos" class="block text-xs font-bold uppercase tracking-wider text-ocean-900/80 mb-2">
+              Fotos de la actividad (puedes seleccionar hasta 20 a la vez)
+            </label>
+            <div class="rounded-2xl border-2 border-dashed border-ocean-950/20 bg-sand-50 p-5 text-center">
+              <input
+                id="act-photos"
+                type="file"
+                accept="image/*"
+                multiple
+                class="block w-full text-sm text-ocean-900 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-ocean-950 file:text-white hover:file:bg-violet-600 cursor-pointer"
+              />
+              <p class="text-xs text-ocean-900/65 mt-2">
+                Las fotos se optimizan automáticamente a <strong>WebP liviano</strong> antes de subir para cuidar el espacio del servidor.
+              </p>
+            </div>
+            <div id="photo-previews" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mt-3"></div>
+          </div>
+
+          <!-- Publicar ahora -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-ocean-950/10">
+            <label class="inline-flex items-center gap-2.5 text-sm font-bold text-ocean-950 cursor-pointer">
+              <input id="act-published" type="checkbox" checked class="w-5 h-5 accent-violet-600 rounded" />
+              Publicar inmediatamente en la página principal
+            </label>
+
+            <button
+              id="btn-submit-activity"
+              type="submit"
+              class="px-7 py-3 rounded-full bg-coral-500 text-white font-extrabold text-sm hover:bg-coral-600 transition-colors shadow-sm"
+            >
+              Publicar actividad
+            </button>
+          </div>
+
+          <p id="form-feedback" class="hidden text-sm font-bold px-4 py-3 rounded-xl"></p>
+        </form>
+
+        <!-- LISTADO DE ACTIVIDADES EN POCKETBASE -->
+        <div class="bg-white rounded-3xl border border-ocean-950/10 p-6 sm:p-8 shadow-sm">
+          <h2 class="text-xl font-extrabold text-ocean-950 mb-4">Actividades guardadas en el servidor</h2>
+          <div id="admin-activities-list" class="space-y-3 text-sm text-ocean-900/75">
+            Cargando...
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const appEl = document.getElementById("admin-app") as HTMLElement | null;
+  const loginCard = document.getElementById("login-card");
+  const studioPanel = document.getElementById("studio-panel");
+  const btnLogout = document.getElementById("btn-logout");
+  const loginForm = document.getElementById("login-form") as HTMLFormElement | null;
+  const loginError = document.getElementById("login-error");
+  const activityForm = document.getElementById("activity-form") as HTMLFormElement | null;
+  const titleInput = document.getElementById("act-title") as HTMLInputElement | null;
+  const contentArea = document.getElementById("act-content") as HTMLTextAreaElement | null;
+  const photosInput = document.getElementById("act-photos") as HTMLInputElement | null;
+  const previewsEl = document.getElementById("photo-previews");
+  const feedbackEl = document.getElementById("form-feedback");
+  const submitBtn = document.getElementById("btn-submit-activity") as HTMLButtonElement | null;
+  const listEl = document.getElementById("admin-activities-list");
+
+  if (appEl) {
+    const pbUrl = appEl.dataset.pbUrl || "http://127.0.0.1:8090";
+    let token = sessionStorage.getItem("olas_admin_token") || "";
+    let lastFocusedField: HTMLInputElement | HTMLTextAreaElement | null = contentArea;
+
+    titleInput?.addEventListener("focus", () => (lastFocusedField = titleInput));
+    contentArea?.addEventListener("focus", () => (lastFocusedField = contentArea));
+
+    function insertAtCursor(field: HTMLInputElement | HTMLTextAreaElement, text: string) {
+      const start = field.selectionStart ?? field.value.length;
+      const end = field.selectionEnd ?? field.value.length;
+      field.value = field.value.slice(0, start) + text + field.value.slice(end);
+      field.focus();
+      field.setSelectionRange(start + text.length, start + text.length);
+    }
+
+    function wrapSelection(field: HTMLTextAreaElement, prefix: string, suffix = prefix) {
+      const start = field.selectionStart ?? field.value.length;
+      const end = field.selectionEnd ?? field.value.length;
+      const selected = field.value.slice(start, end) || "texto";
+      field.value = field.value.slice(0, start) + prefix + selected + suffix + field.value.slice(end);
+      field.focus();
+      field.setSelectionRange(start + prefix.length, start + prefix.length + selected.length);
+    }
+
+    // Botones de formato
+    document.querySelectorAll<HTMLButtonElement>("[data-format]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!contentArea) return;
+        const fmt = btn.dataset.format;
+        if (fmt === "bold") wrapSelection(contentArea, "**", "**");
+        if (fmt === "italic") wrapSelection(contentArea, "_", "_");
+        if (fmt === "quote") {
+          const start = contentArea.selectionStart ?? contentArea.value.length;
+          const end = contentArea.selectionEnd ?? contentArea.value.length;
+          const selected = contentArea.value.slice(start, end) || "Frase destacada aquí";
+          const insertion = `\n> ${selected}\n`;
+          contentArea.value = contentArea.value.slice(0, start) + insertion + contentArea.value.slice(end);
+          contentArea.focus();
+        }
+      });
+    });
+
+    // Paleta de emoticones atingentes
+    document.querySelectorAll<HTMLButtonElement>("[data-emoji]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const emoji = btn.dataset.emoji || "";
+        const target = lastFocusedField || contentArea;
+        if (target && emoji) insertAtCursor(target, emoji);
+      });
+    });
+
+    // Vista previa de fotos seleccionadas
+    photosInput?.addEventListener("change", () => {
+      if (!previewsEl || !photosInput.files) return;
+      previewsEl.innerHTML = "";
+      Array.from(photosInput.files)
+        .slice(0, 20)
+        .forEach((file) => {
+          const url = URL.createObjectURL(file);
+          const wrap = document.createElement("div");
+          wrap.className = "aspect-square rounded-xl overflow-hidden bg-sand-100 border border-ocean-950/10";
+          wrap.innerHTML = `<img src="${url}" alt="${file.name}" class="w-full h-full object-cover" />`;
+          previewsEl.appendChild(wrap);
+        });
+    });
+
+    // Compresión automática a WebP en el navegador (máx 1600px) para ahorrar espacio en GCP e2-micro
+    async function compressToWebP(file: File): Promise<File> {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxDim = 1600;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const ratio = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return resolve(file);
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return resolve(file);
+              const baseName = file.name.replace(/\.[^.]+$/, "");
+              resolve(new File([blob], `${baseName}.webp`, { type: "image/webp" }));
+            },
+            "image/webp",
+            0.82
+          );
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(file);
+        };
+        img.src = url;
+      });
+    }
+
+    function showAuthState(loggedIn: boolean) {
+      loginCard?.classList.toggle("hidden", loggedIn);
+      studioPanel?.classList.toggle("hidden", !loggedIn);
+      btnLogout?.classList.toggle("hidden", !loggedIn);
+      if (loggedIn) loadServerActivities();
+    }
+
+    btnLogout?.addEventListener("click", () => {
+      token = "";
+      sessionStorage.removeItem("olas_admin_token");
+      showAuthState(false);
+    });
+
+    loginForm?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      if (loginError) loginError.classList.add("hidden");
+      const identity = (document.getElementById("login-email") as HTMLInputElement).value.trim();
+      const password = (document.getElementById("login-password") as HTMLInputElement).value;
+
+      try {
+        const res = await fetch(`${pbUrl}/api/collections/_superusers/auth-with-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ identity, password }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.token) {
+          throw new Error(data.message || "Credenciales incorrectas");
+        }
+        token = data.token;
+        sessionStorage.setItem("olas_admin_token", token);
+        showAuthState(true);
+      } catch (err: any) {
+        if (loginError) {
+          loginError.textContent = err?.message || "No se pudo conectar con PocketBase (¿está corriendo .\\pocketbase.exe serve?)";
+          loginError.classList.remove("hidden");
+        }
+      }
+    });
+
+    async function loadServerActivities() {
+      if (!listEl || !token) return;
+      try {
+        const res = await fetch(`${pbUrl}/api/collections/news/records?sort=-created&perPage=30`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.status === 401 || res.status === 403) {
+          token = "";
+          sessionStorage.removeItem("olas_admin_token");
+          showAuthState(false);
+          return;
+        }
+        const data = await res.json();
+        const items = data.items || [];
+        if (items.length === 0) {
+          listEl.innerHTML = `<p class="text-ocean-900/60">Aún no hay actividades creadas desde el panel. ¡Publica la primera arriba!</p>`;
+          return;
+        }
+
+        listEl.innerHTML = items
+          .map(
+            (item: any) => `
+            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-sand-50 border border-ocean-950/10">
+              <div class="min-w-0">
+                <p class="font-extrabold text-ocean-950 truncate">${item.title}</p>
+                <p class="text-xs text-ocean-900/65 mt-0.5">
+                  ${item.category || "actividad"} · ${(item.images || []).length} fotos ·
+                  <strong class="${item.published ? "text-ocean-700" : "text-coral-600"}">
+                    ${item.published ? "Publicada" : "Borrador"}
+                  </strong>
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-toggle-id="${item.id}"
+                  data-published="${item.published}"
+                  class="px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-ocean-950/15 hover:bg-violet-100"
+                >
+                  ${item.published ? "Ocultar" : "Publicar"}
+                </button>
+                <button
+                  type="button"
+                  data-delete-id="${item.id}"
+                  class="px-3 py-1.5 rounded-full text-xs font-bold bg-pink-100 text-coral-600 hover:bg-coral-500 hover:text-white"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        listEl.querySelectorAll<HTMLButtonElement>("[data-toggle-id]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.dataset.toggleId;
+            const current = btn.dataset.published === "true";
+            await fetch(`${pbUrl}/api/collections/news/records/${id}`, {
+              method: "PATCH",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ published: !current }),
+            });
+            loadServerActivities();
+          });
+        });
+
+        listEl.querySelectorAll<HTMLButtonElement>("[data-delete-id]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("¿Seguro que quieres eliminar esta actividad?")) return;
+            const id = btn.dataset.deleteId;
+            await fetch(`${pbUrl}/api/collections/news/records/${id}`, {
+              method: "DELETE",
+              headers: { Authorization: `Bearer ${token}` },
+            });
+            loadServerActivities();
+          });
+        });
+      } catch {
+        listEl.innerHTML = `<p class="text-coral-600 font-semibold">No se pudo cargar la lista desde PocketBase.</p>`;
+      }
+    }
+
+    activityForm?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      if (!titleInput || !contentArea || !submitBtn || !feedbackEl) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Optimizando fotos y publicando...";
+      feedbackEl.classList.add("hidden");
+
+      try {
+        const title = titleInput.value.trim();
+        const content = contentArea.value.trim();
+        const firstParagraph = content.split(/\n+/).map((s) => s.trim()).find(Boolean) || "";
+        const summary = firstParagraph.replace(/^>\s*/, "").replace(/\*\*|\*|_/g, "").slice(0, 220);
+        const category = (document.getElementById("act-category") as HTMLSelectElement).value;
+        const eventDate = (document.getElementById("act-date") as HTMLInputElement).value;
+        const location = (document.getElementById("act-location") as HTMLInputElement).value.trim();
+        const published = (document.getElementById("act-published") as HTMLInputElement).checked;
+
+        const formData = new FormData();
+        formData.append("title", title);
+        formData.append("summary", summary);
+        formData.append("content", content);
+        formData.append("category", category);
+        if (eventDate) formData.append("event_date", `${eventDate} 12:00:00.000Z`);
+        formData.append("location", location);
+        formData.append("published", String(published));
+
+        if (photosInput?.files && photosInput.files.length > 0) {
+          const files = Array.from(photosInput.files).slice(0, 20);
+          for (const f of files) {
+            const optimized = await compressToWebP(f);
+            formData.append("images", optimized);
+          }
+        }
+
+        const res = await fetch(`${pbUrl}/api/collections/news/records`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+          body: formData,
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || "Error al guardar la actividad");
+        }
+
+        activityForm.reset();
+        if (previewsEl) previewsEl.innerHTML = "";
+        feedbackEl.className = "text-sm font-bold px-4 py-3 rounded-xl bg-ocean-100 text-ocean-700";
+        feedbackEl.textContent = "¡Actividad publicada con éxito! Ya aparece destacada en grande en la página principal.";
+        feedbackEl.classList.remove("hidden");
+        loadServerActivities();
+      } catch (err: any) {
+        feedbackEl.className = "text-sm font-bold px-4 py-3 rounded-xl bg-pink-100 text-coral-600";
+        feedbackEl.textContent = err?.message || "No se pudo publicar la actividad.";
+        feedbackEl.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Publicar actividad";
+      }
+    });
+
+    showAuthState(Boolean(token));
+  }
+</script>

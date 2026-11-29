@@ -1,0 +1,271 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ActivitiesShowcase from "../components/ActivitiesShowcase.astro";
+import VideoSpotlight from "../components/VideoSpotlight.astro";
+import { FOUNDATION } from "../data/foundation";
+
+const socioWhatsapp = `${FOUNDATION.whatsappBase}?text=${encodeURIComponent(
+  "Hola Fundación Olas de Cambio, me gustaría sumarme como voluntario/a o colaborar con la fundación."
+)}`;
+const donarWhatsapp = `${FOUNDATION.whatsappBase}?text=${encodeURIComponent(
+  "Hola Fundación Olas de Cambio, me gustaría realizar una donación o aporte para apoyar sus actividades."
+)}`;
+
+const valueStyles = [
+  "bg-ocean-100/80 border-ocean-700/20",
+  "bg-violet-100/80 border-violet-600/20",
+  "bg-pink-100/80 border-pink-500/25",
+  "bg-amber-500/12 border-amber-500/30",
+];
+---
+
+<Layout>
+  <!-- HERO CON LOGO OFICIAL -->
+  <section id="inicio" class="relative overflow-hidden py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-100 text-violet-600 text-xs font-bold tracking-wide">
+            {FOUNDATION.location}
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ocean-950 tracking-tight leading-[1.08] mt-5">
+            Todos somos responsables de la{" "}
+            <span class="brand-text-gradient">inclusión</span>.
+          </h1>
+          <p class="text-lg sm:text-xl text-ocean-900/80 mt-5 leading-relaxed">
+            {FOUNDATION.heroIntro}
+          </p>
+
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a
+              href="#colabora"
+              class="px-6 py-3.5 rounded-full bg-coral-500 text-white font-bold hover:bg-coral-600 transition-colors shadow-sm"
+            >
+              Colabora con la fundación
+            </a>
+            <a
+              href="#actividades"
+              class="px-6 py-3.5 rounded-full bg-white border border-ocean-950/15 text-ocean-950 font-bold hover:bg-violet-100 transition-colors"
+            >
+              Ver última actividad
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative p-1.5 rounded-full brand-arc-gradient shadow-xl">
+            <div class="logo-light-surface bg-white rounded-full p-4 sm:p-6">
+              <img
+                src="/images/logo-olas-de-cambio.png"
+                alt="Emblema oficial de Fundación Olas de Cambio: Todos somos responsables de la inclusión"
+                width="320"
+                height="320"
+                class="w-56 h-56 sm:w-72 sm:h-72 object-contain rounded-full"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Métricas de impacto -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14">
+        {FOUNDATION.stats.map((stat, idx) => (
+          <div class="bg-white rounded-2xl border border-ocean-950/10 p-6 shadow-sm">
+            <p
+              class:list={[
+                "text-3xl sm:text-4xl font-extrabold",
+                idx === 0 && "text-ocean-700",
+                idx === 1 && "text-violet-600",
+                idx === 2 && "text-coral-600",
+              ]}
+            >
+              {stat.value}
+            </p>
+            <p class="text-sm font-semibold text-ocean-900/80 mt-1">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICIAS Y ACTIVIDADES (LA ÚLTIMA PUBLICADA EN GRANDE) -->
+  <ActivitiesShowcase />
+
+  <!-- QUIÉNES SOMOS, NUESTRA HISTORIA, MISIÓN, VISIÓN Y VALORES -->
+  <section id="quienes-somos" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-2 items-start">
+        <div class="space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-600">Quiénes somos</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-950 tracking-tight">
+            Del mar a una comunidad que transforma
+          </h2>
+          {FOUNDATION.aboutParagraphs.map((p) => (
+            <p class="text-ocean-900/80 leading-relaxed text-[15px]">{p}</p>
+          ))}
+        </div>
+
+        <div class="grid gap-4">
+          <div class="bg-white rounded-2xl border border-ocean-950/10 p-6 shadow-sm">
+            <h3 class="text-lg font-extrabold text-ocean-950">Misión</h3>
+            <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed">{FOUNDATION.mission}</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-ocean-950/10 p-6 shadow-sm">
+            <h3 class="text-lg font-extrabold text-ocean-950">Visión</h3>
+            <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed">{FOUNDATION.vision}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nuestra Historia -->
+      <div class="mt-12 bg-white rounded-3xl border border-ocean-950/10 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Nuestra historia</span>
+        <h3 class="text-2xl font-extrabold text-ocean-950 mt-1">Cómo nació Fundación Olas de Cambio</h3>
+        <div class="mt-4 space-y-3 text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed">
+          {FOUNDATION.historyParagraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </div>
+
+      <!-- 7 Valores y enfoque de trabajo -->
+      <div class="mt-14">
+        <h3 class="text-xl font-extrabold text-ocean-950 mb-5">Nuestros valores y enfoque de trabajo</h3>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FOUNDATION.values.map((val, idx) => (
+            <div class={`rounded-2xl p-5 border ${valueStyles[idx % valueStyles.length]}`}>
+              <h4 class="font-bold text-ocean-950">{val.title}</h4>
+              <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed">{val.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ HACEMOS (7 ÁREAS DE TRABAJO) + DIRECTIVA -->
+  <section id="programas" class="py-16 sm:py-20 bg-white border-y border-ocean-950/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Qué hacemos</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-950 mt-2 tracking-tight">
+          Áreas de trabajo comunitario
+        </h2>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {FOUNDATION.workAreas.map((area) => (
+          <div class="rounded-2xl bg-sand-50 border border-ocean-950/10 p-6">
+            <h3 class="text-lg font-extrabold text-ocean-950">{area.title}</h3>
+            <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed">{area.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Nuestros dos grandes sueños -->
+      <div class="mt-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-pink-500">Proyección</span>
+        <h3 class="text-2xl font-extrabold text-ocean-950 mt-1 mb-6">Nuestros dos grandes sueños</h3>
+        <div class="grid gap-6 md:grid-cols-2">
+          {FOUNDATION.dreams.map((dream, idx) => (
+            <div class="rounded-2xl border border-ocean-950/10 bg-sand-50 p-6 sm:p-7">
+              <span
+                class:list={[
+                  "inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full",
+                  idx === 0 ? "bg-ocean-100 text-ocean-700" : "bg-pink-100 text-pink-500",
+                ]}
+              >
+                Sueño {idx + 1}
+              </span>
+              <h4 class="text-xl font-extrabold text-ocean-950 mt-3">{dream.title}</h4>
+              <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed">{dream.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Directiva (nombres y cargos oficiales sin biografías no validadas) -->
+      <div class="mt-16">
+        <h3 class="text-2xl font-extrabold text-ocean-950 mb-6">Nuestra Directiva</h3>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {FOUNDATION.board.map((member) => (
+            <div class="rounded-2xl border border-ocean-950/10 p-6 bg-white shadow-sm flex flex-col items-center text-center">
+              <div class="p-[2px] rounded-full brand-arc-gradient mb-4 shadow-xs">
+                <div class="w-28 h-28 rounded-full overflow-hidden bg-sand-100">
+                  <img
+                    src={member.photo}
+                    alt={`${member.name} — ${member.role}`}
+                    loading="lazy"
+                    width="112"
+                    height="112"
+                    style={member.photoStyle}
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <p class="font-extrabold text-ocean-950 text-base">{member.name}</p>
+              <p class="text-xs font-bold text-coral-600 uppercase tracking-wider mt-1">{member.role}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO DESTACADO (YOUTUBE SHORT VERTICAL) -->
+  <VideoSpotlight videoId="DQPDfAZTaUo" />
+
+  <!-- CÓMO SOSTENEMOS NUESTRO TRABAJO Y COLABORACIÓN -->
+  <section id="colabora" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="p-[2px] rounded-3xl brand-arc-gradient shadow-xl">
+        <div class="rounded-[22px] bg-ocean-950 text-white p-8 sm:p-12">
+          <div class="max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Cómo sostenemos nuestro trabajo</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 tracking-tight">
+              Haciendo lo imposible posible junto a la comunidad
+            </h2>
+            <p class="text-white/85 mt-3 leading-relaxed">
+              {FOUNDATION.sustainability}
+            </p>
+            <p class="text-white/75 mt-3 text-sm leading-relaxed">
+              {FOUNDATION.closingMessage}
+            </p>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2 mt-8">
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-6">
+              <h3 class="text-xl font-extrabold">Voluntariado y Alianzas</h3>
+              <p class="text-sm text-white/80 mt-2 leading-relaxed">
+                Súmate como voluntario/a, facilita espacios, comparte experiencias inclusivas o crea una alianza comunitaria con nosotros.
+              </p>
+              <a
+                href={socioWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-block px-5 py-3 rounded-full bg-amber-500 text-ocean-950 font-extrabold text-sm hover:bg-amber-400 transition-colors"
+              >
+                Quiero ser voluntario o colaborar
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-6">
+              <h3 class="text-xl font-extrabold">Donaciones y Aportes</h3>
+              <p class="text-sm text-white/80 mt-2 leading-relaxed">
+                Apoya con donaciones o materiales para financiar nuestros talleres, salidas comunitarias, surf adaptado y nuestro futuro hogar comunitario.
+              </p>
+              <a
+                href={donarWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-block px-5 py-3 rounded-full bg-coral-500 text-white font-extrabold text-sm hover:bg-coral-600 transition-colors"
+              >
+                Quiero hacer una donación
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
