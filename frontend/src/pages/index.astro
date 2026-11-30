@@ -32,7 +32,7 @@ const valueStyles = [
             Todos somos responsables de la{" "}
             <span class="brand-text-gradient">inclusión</span>.
           </h1>
-          <p class="text-lg sm:text-xl text-ocean-900/80 mt-5 leading-relaxed">
+          <p class="text-lg sm:text-xl text-ocean-900/80 mt-5 leading-relaxed text-justify">
             {FOUNDATION.heroIntro}
           </p>
 
@@ -101,18 +101,18 @@ const valueStyles = [
             Del mar a una comunidad que transforma
           </h2>
           {FOUNDATION.aboutParagraphs.map((p) => (
-            <p class="text-ocean-900/80 leading-relaxed text-[15px]">{p}</p>
+            <p class="text-ocean-900/80 leading-relaxed text-[15px] text-justify">{p}</p>
           ))}
         </div>
 
         <div class="grid gap-4">
           <div class="bg-white rounded-2xl border border-ocean-950/10 p-6 shadow-sm">
             <h3 class="text-lg font-extrabold text-ocean-950">Misión</h3>
-            <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed">{FOUNDATION.mission}</p>
+            <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed text-justify">{FOUNDATION.mission}</p>
           </div>
           <div class="bg-white rounded-2xl border border-ocean-950/10 p-6 shadow-sm">
             <h3 class="text-lg font-extrabold text-ocean-950">Visión</h3>
-            <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed">{FOUNDATION.vision}</p>
+            <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed text-justify">{FOUNDATION.vision}</p>
           </div>
         </div>
       </div>
@@ -121,7 +121,7 @@ const valueStyles = [
       <div class="mt-12 bg-white rounded-3xl border border-ocean-950/10 p-6 sm:p-8 shadow-sm">
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Nuestra historia</span>
         <h3 class="text-2xl font-extrabold text-ocean-950 mt-1">Cómo nació Fundación Olas de Cambio</h3>
-        <div class="mt-4 space-y-3 text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed">
+        <div class="mt-4 space-y-3 text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed text-justify">
           {FOUNDATION.historyParagraphs.map((p) => (
             <p>{p}</p>
           ))}
@@ -135,7 +135,7 @@ const valueStyles = [
           {FOUNDATION.values.map((val, idx) => (
             <div class={`rounded-2xl p-5 border ${valueStyles[idx % valueStyles.length]}`}>
               <h4 class="font-bold text-ocean-950">{val.title}</h4>
-              <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed">{val.description}</p>
+              <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed text-justify">{val.description}</p>
             </div>
           ))}
         </div>
@@ -157,7 +157,7 @@ const valueStyles = [
         {FOUNDATION.workAreas.map((area) => (
           <div class="rounded-2xl bg-sand-50 border border-ocean-950/10 p-6">
             <h3 class="text-lg font-extrabold text-ocean-950">{area.title}</h3>
-            <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed">{area.description}</p>
+            <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed text-justify">{area.description}</p>
           </div>
         ))}
       </div>
@@ -178,7 +178,7 @@ const valueStyles = [
                 Sueño {idx + 1}
               </span>
               <h4 class="text-xl font-extrabold text-ocean-950 mt-3">{dream.title}</h4>
-              <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed">{dream.description}</p>
+              <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed text-justify">{dream.description}</p>
             </div>
           ))}
         </div>
@@ -225,10 +225,10 @@ const valueStyles = [
             <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 tracking-tight">
               Haciendo lo imposible posible junto a la comunidad
             </h2>
-            <p class="text-white/85 mt-3 leading-relaxed">
+            <p class="text-white/85 mt-3 leading-relaxed text-justify">
               {FOUNDATION.sustainability}
             </p>
-            <p class="text-white/75 mt-3 text-sm leading-relaxed">
+            <p class="text-white/75 mt-3 text-sm leading-relaxed text-justify">
               {FOUNDATION.closingMessage}
             </p>
           </div>
@@ -236,7 +236,7 @@ const valueStyles = [
           <div class="grid gap-6 md:grid-cols-2 mt-8">
             <div class="rounded-2xl bg-white/10 border border-white/15 p-6">
               <h3 class="text-xl font-extrabold">Voluntariado y Alianzas</h3>
-              <p class="text-sm text-white/80 mt-2 leading-relaxed">
+              <p class="text-sm text-white/80 mt-2 leading-relaxed text-justify">
                 Súmate como voluntario/a, facilita espacios, comparte experiencias inclusivas o crea una alianza comunitaria con nosotros.
               </p>
               <a
@@ -251,7 +251,7 @@ const valueStyles = [
 
             <div class="rounded-2xl bg-white/10 border border-white/15 p-6">
               <h3 class="text-xl font-extrabold">Donaciones y Aportes</h3>
-              <p class="text-sm text-white/80 mt-2 leading-relaxed">
+              <p class="text-sm text-white/80 mt-2 leading-relaxed text-justify">
                 Apoya con donaciones o materiales para financiar nuestros talleres, salidas comunitarias, surf adaptado y nuestro futuro hogar comunitario.
               </p>
               <a
