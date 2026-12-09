@@ -91,11 +91,11 @@ const valueStyles = [
   <!-- NOTICIAS Y ACTIVIDADES (LA ÚLTIMA PUBLICADA EN GRANDE) -->
   <ActivitiesShowcase />
 
-  <!-- QUIÉNES SOMOS, NUESTRA HISTORIA, MISIÓN, VISIÓN Y VALORES -->
+  <!-- QUIÉNES SOMOS + PESTAÑAS (MISIÓN, VISIÓN, HISTORIA) + ACORDEÓN ENFOQUE -->
   <section id="quienes-somos" class="py-16 sm:py-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="grid gap-10 lg:grid-cols-2 items-start">
-        <div class="space-y-4">
+      <div class="grid gap-10 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 space-y-4">
           <span class="text-xs font-bold uppercase tracking-wider text-violet-600">Quiénes somos</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-950 tracking-tight">
             Del mar a una comunidad que transforma
@@ -105,60 +105,165 @@ const valueStyles = [
           ))}
         </div>
 
-        <div class="grid gap-4">
-          <div class="bg-white rounded-2xl border border-ocean-950/10 p-6 shadow-sm">
-            <h3 class="text-lg font-extrabold text-ocean-950">Misión</h3>
-            <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed text-justify">{FOUNDATION.mission}</p>
+        <!-- Pestañas: Misión (por defecto), Visión e Historia -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-ocean-950/10 p-5 sm:p-7 shadow-sm">
+          <div
+            role="tablist"
+            aria-label="Misión, Visión e Historia de la fundación"
+            class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-sand-50 border border-ocean-950/10"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-mision"
+              aria-selected="true"
+              aria-controls="panel-mision"
+              data-tab-target="panel-mision"
+              class="mvh-tab flex-1 min-w-[96px] px-4 py-2.5 rounded-xl text-sm font-extrabold bg-ocean-950 text-white shadow-xs transition-colors"
+            >
+              Misión
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-vision"
+              aria-selected="false"
+              aria-controls="panel-vision"
+              data-tab-target="panel-vision"
+              class="mvh-tab flex-1 min-w-[96px] px-4 py-2.5 rounded-xl text-sm font-bold text-ocean-900 hover:bg-violet-100 transition-colors"
+            >
+              Visión
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-historia"
+              aria-selected="false"
+              aria-controls="panel-historia"
+              data-tab-target="panel-historia"
+              class="mvh-tab flex-1 min-w-[120px] px-4 py-2.5 rounded-xl text-sm font-bold text-ocean-900 hover:bg-violet-100 transition-colors"
+            >
+              Nuestra Historia
+            </button>
           </div>
-          <div class="bg-white rounded-2xl border border-ocean-950/10 p-6 shadow-sm">
-            <h3 class="text-lg font-extrabold text-ocean-950">Visión</h3>
-            <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed text-justify">{FOUNDATION.vision}</p>
-          </div>
-        </div>
-      </div>
 
-      <!-- Nuestra Historia -->
-      <div class="mt-12 bg-white rounded-3xl border border-ocean-950/10 p-6 sm:p-8 shadow-sm">
-        <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Nuestra historia</span>
-        <h3 class="text-2xl font-extrabold text-ocean-950 mt-1">Cómo nació Fundación Olas de Cambio</h3>
-        <div class="mt-4 space-y-3 text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed text-justify">
-          {FOUNDATION.historyParagraphs.map((p) => (
-            <p>{p}</p>
-          ))}
-        </div>
-      </div>
-
-      <!-- 7 Valores y enfoque de trabajo -->
-      <div class="mt-14">
-        <h3 class="text-xl font-extrabold text-ocean-950 mb-5">Nuestros valores y enfoque de trabajo</h3>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FOUNDATION.values.map((val, idx) => (
-            <div class={`rounded-2xl p-5 border ${valueStyles[idx % valueStyles.length]}`}>
-              <h4 class="font-bold text-ocean-950">{val.title}</h4>
-              <p class="text-sm text-ocean-900/80 mt-2 leading-relaxed text-justify">{val.description}</p>
+          <div class="mt-6">
+            <div id="panel-mision" role="tabpanel" aria-labelledby="tab-mision" class="mvh-panel space-y-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Nuestro propósito</span>
+              <h3 class="text-xl font-extrabold text-ocean-950">Misión</h3>
+              <p class="text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed text-justify">
+                {FOUNDATION.mission}
+              </p>
             </div>
+
+            <div id="panel-vision" role="tabpanel" aria-labelledby="tab-vision" class="mvh-panel hidden space-y-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-violet-600">Hacia dónde vamos</span>
+              <h3 class="text-xl font-extrabold text-ocean-950">Visión</h3>
+              <p class="text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed text-justify">
+                {FOUNDATION.vision}
+              </p>
+            </div>
+
+            <div id="panel-historia" role="tabpanel" aria-labelledby="tab-historia" class="mvh-panel hidden space-y-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-pink-500">Nuestro origen</span>
+              <h3 class="text-xl font-extrabold text-ocean-950">Cómo nació Fundación Olas de Cambio</h3>
+              <div class="space-y-3 text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed text-justify">
+                {FOUNDATION.historyParagraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acordeón: Nuestro enfoque y valores -->
+      <div class="mt-14">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-violet-600">Nuestro enfoque</span>
+            <h3 class="text-2xl font-extrabold text-ocean-950 mt-1">Nuestros valores y enfoque de trabajo</h3>
+          </div>
+          <p class="text-xs font-semibold text-ocean-900/60">Toca cualquier valor para desplegar su detalle</p>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-2">
+          {FOUNDATION.values.map((val, idx) => (
+            <details
+              name="enfoque-accordion"
+              class={`group rounded-2xl border transition-colors ${valueStyles[idx % valueStyles.length]}`}
+            >
+              <summary class="list-none cursor-pointer px-5 py-4 flex items-center justify-between gap-3 font-extrabold text-ocean-950 text-sm sm:text-base select-none">
+                <span>{val.title}</span>
+                <svg
+                  class="w-5 h-5 shrink-0 text-ocean-900/70 transition-transform duration-200 group-open:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-ocean-950/10">
+                <p class="text-sm text-ocean-900/85 leading-relaxed text-justify">{val.description}</p>
+              </div>
+            </details>
           ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- QUÉ HACEMOS (7 ÁREAS DE TRABAJO) + DIRECTIVA -->
+  <!-- QUÉ HACEMOS (ACORDEÓN DE 7 ÁREAS DE TRABAJO) + SUEÑOS + DIRECTIVA -->
   <section id="programas" class="py-16 sm:py-20 bg-white border-y border-ocean-950/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-10">
-        <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Qué hacemos</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-950 mt-2 tracking-tight">
-          Áreas de trabajo comunitario
-        </h2>
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Qué hacemos</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-950 mt-2 tracking-tight">
+            Áreas de trabajo comunitario
+          </h2>
+        </div>
+        <p class="text-xs font-semibold text-ocean-900/60">Despliega solo el área que te interesa conocer</p>
       </div>
 
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {FOUNDATION.workAreas.map((area) => (
-          <div class="rounded-2xl bg-sand-50 border border-ocean-950/10 p-6">
-            <h3 class="text-lg font-extrabold text-ocean-950">{area.title}</h3>
-            <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed text-justify">{area.description}</p>
-          </div>
+      <div class="grid gap-3 md:grid-cols-2">
+        {FOUNDATION.workAreas.map((area, idx) => (
+          <details
+            name="areas-accordion"
+            class="group rounded-2xl bg-sand-50 border border-ocean-950/10 transition-colors open:border-ocean-700/30"
+          >
+            <summary class="list-none cursor-pointer px-5 py-4 flex items-center justify-between gap-3 font-extrabold text-ocean-950 text-sm sm:text-base select-none">
+              <span class="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  class:list={[
+                    "w-2.5 h-2.5 rounded-full shrink-0",
+                    idx % 4 === 0 && "bg-ocean-700",
+                    idx % 4 === 1 && "bg-violet-600",
+                    idx % 4 === 2 && "bg-pink-500",
+                    idx % 4 === 3 && "bg-amber-500",
+                  ]}
+                ></span>
+                <span>{area.title}</span>
+              </span>
+              <svg
+                class="w-5 h-5 shrink-0 text-ocean-900/70 transition-transform duration-200 group-open:rotate-180"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </summary>
+            <div class="px-5 pb-4 pt-2 border-t border-ocean-950/10">
+              <p class="text-sm text-ocean-900/85 leading-relaxed text-justify">{area.description}</p>
+            </div>
+          </details>
         ))}
       </div>
 
@@ -268,4 +373,25 @@ const valueStyles = [
       </div>
     </div>
   </section>
+
+  <script>
+    const tabBtns = document.querySelectorAll<HTMLButtonElement>(".mvh-tab");
+    const tabPanels = document.querySelectorAll<HTMLElement>(".mvh-panel");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.tabTarget;
+        tabBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
+          b.className = active
+            ? "mvh-tab flex-1 min-w-[96px] px-4 py-2.5 rounded-xl text-sm font-extrabold bg-ocean-950 text-white shadow-xs transition-colors"
+            : "mvh-tab flex-1 min-w-[96px] px-4 py-2.5 rounded-xl text-sm font-bold text-ocean-900 hover:bg-violet-100 transition-colors";
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== targetId);
+        });
+      });
+    });
+  </script>
 </Layout>

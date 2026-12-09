@@ -37,6 +37,10 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 .brand-arc-gradient {
@@ -154,6 +158,11 @@ html.dark select {
   background-color: #0e1430;
   color: #f4f7ff;
   border-color: rgba(255, 255, 255, 0.18);
+}
+
+html.dark .mvh-tab[aria-selected="true"] {
+  background-color: #7c3aed;
+  color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
