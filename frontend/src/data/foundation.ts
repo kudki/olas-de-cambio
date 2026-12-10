@@ -61,36 +61,43 @@ export const FOUNDATION = {
   workAreas: [
     {
       title: "Surf adaptado y experiencias en el agua",
+      photo: "/images/areas/01-surf.png",
       description:
         "La iniciativa que dio origen a la fundación. A través de experiencias adaptadas en el mar promovemos el disfrute, la exploración y la participación.",
     },
     {
       title: "Ocio, tiempo libre y recreación inclusiva",
+      photo: "/images/areas/02-ocio.jpg",
       description:
         "Creamos oportunidades para que niños, niñas, adolescentes y personas adultas disfruten de actividades recreativas acordes a sus intereses y necesidades.",
     },
     {
       title: "Habilidades para la vida diaria y autonomía",
+      photo: "/images/areas/03-autonomia.jpg",
       description:
         "Fortalecemos actividades básicas e instrumentales de la vida diaria, autonomía e independencia mediante situaciones reales y significativas.",
     },
     {
       title: "Integración sensorial y experiencias adaptadas",
+      photo: "/images/areas/04-experiencias.jpg",
       description:
         "Consideramos las necesidades sensoriales y las distintas formas de participar al planificar entornos respetuosos y accesibles.",
     },
     {
       title: "Ecología, huerta y reciclaje",
+      photo: "/images/areas/05-ecologia.jpg",
       description:
         "El reciclaje y la reutilización son parte de nuestro sello: talleres prácticos de huertas medicinales y maceteros con materiales reutilizados.",
     },
     {
       title: "Salidas y participación comunitaria",
+      photo: "/images/areas/06-salidas.jpg",
       description:
         "Promovemos el acceso a espacios recreativos y culturales dentro y fuera de Los Vilos, incluyendo Wonder Park, Juegos Diana, el Museo Interactivo Mirador (MIM) y el canopy Alto Elevat del Jardín Botánico de Viña del Mar.",
     },
     {
       title: "Sensibilización y activismo comunitario",
+      photo: "/images/areas/07-activismo.jpg",
       description:
         "Participamos en actividades públicas, encuentros e iniciativas de visibilización para construir una comunidad más inclusiva y comprometida.",
     },

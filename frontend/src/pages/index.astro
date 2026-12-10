@@ -12,10 +12,17 @@ const donarWhatsapp = `${FOUNDATION.whatsappBase}?text=${encodeURIComponent(
 )}`;
 
 const valueStyles = [
-  "bg-ocean-100/80 border-ocean-700/20",
-  "bg-violet-100/80 border-violet-600/20",
-  "bg-pink-100/80 border-pink-500/25",
-  "bg-amber-500/12 border-amber-500/30",
+  "bg-ocean-100/80 border-ocean-700/25",
+  "bg-violet-100/80 border-violet-600/25",
+  "bg-pink-100/80 border-pink-500/30",
+  "bg-amber-500/12 border-amber-500/35",
+];
+
+const valueActiveRings = [
+  "ring-2 ring-ocean-700 border-ocean-700 shadow-sm",
+  "ring-2 ring-violet-600 border-violet-600 shadow-sm",
+  "ring-2 ring-pink-500 border-pink-500 shadow-sm",
+  "ring-2 ring-amber-500 border-amber-500 shadow-sm",
 ];
 ---
 
@@ -177,93 +184,103 @@ const valueStyles = [
         </div>
       </div>
 
-      <!-- Acordeón: Nuestro enfoque y valores -->
+      <!-- Chips interactivos: Nuestro enfoque y valores -->
       <div class="mt-14">
         <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-violet-600">Nuestro enfoque</span>
             <h3 class="text-2xl font-extrabold text-ocean-950 mt-1">Nuestros valores y enfoque de trabajo</h3>
           </div>
-          <p class="text-xs font-semibold text-ocean-900/60">Toca cualquier valor para desplegar su detalle</p>
+          <p class="text-xs font-semibold text-ocean-900/60">Toca un valor para ver su detalle abajo</p>
         </div>
 
-        <div class="grid gap-3 md:grid-cols-2">
-          {FOUNDATION.values.map((val, idx) => (
-            <details
-              name="enfoque-accordion"
-              class={`group rounded-2xl border transition-colors ${valueStyles[idx % valueStyles.length]}`}
-            >
-              <summary class="list-none cursor-pointer px-5 py-4 flex items-center justify-between gap-3 font-extrabold text-ocean-950 text-sm sm:text-base select-none">
-                <span>{val.title}</span>
-                <svg
-                  class="w-5 h-5 shrink-0 text-ocean-900/70 transition-transform duration-200 group-open:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
+        <div class="bg-white rounded-3xl border border-ocean-950/10 p-5 sm:p-7 shadow-sm">
+          <div
+            role="tablist"
+            aria-label="Nuestros valores y enfoque de trabajo"
+            class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5"
+          >
+            {FOUNDATION.values.map((val, idx) => {
+              const colorIdx = idx % 4;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`val-chip-${idx}`}
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  aria-controls={`val-panel-${idx}`}
+                  data-val-target={`val-panel-${idx}`}
+                  data-color-idx={colorIdx}
+                  class={`val-chip text-left px-4 py-3 rounded-xl border text-xs sm:text-sm font-extrabold text-ocean-950 transition-all leading-snug ${valueStyles[colorIdx]} ${
+                    idx === 0 ? valueActiveRings[colorIdx] : "opacity-85 hover:opacity-100"
+                  }`}
                 >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </summary>
-              <div class="px-5 pb-4 pt-1 border-t border-ocean-950/10">
-                <p class="text-sm text-ocean-900/85 leading-relaxed text-justify">{val.description}</p>
+                  {val.title}
+                </button>
+              );
+            })}
+          </div>
+
+          <!-- Recuadro único inferior (toma el mismo color del chip seleccionado) -->
+          <div
+            id="val-detail-box"
+            class={`mt-5 rounded-2xl border p-5 sm:p-6 min-h-[120px] flex flex-col justify-center transition-colors ${valueStyles[0]}`}
+          >
+            {FOUNDATION.values.map((val, idx) => (
+              <div
+                id={`val-panel-${idx}`}
+                role="tabpanel"
+                aria-labelledby={`val-chip-${idx}`}
+                class:list={["val-panel space-y-2", idx !== 0 && "hidden"]}
+              >
+                <h4 class="text-base sm:text-lg font-extrabold text-ocean-950">{val.title}</h4>
+                <p class="text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed text-justify">
+                  {val.description}
+                </p>
               </div>
-            </details>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- QUÉ HACEMOS (ACORDEÓN DE 7 ÁREAS DE TRABAJO) + SUEÑOS + DIRECTIVA -->
+  <!-- QUÉ HACEMOS (RIEL HORIZONTAL CON TARJETAS Y FOTO) + SUEÑOS + DIRECTIVA -->
   <section id="programas" class="py-16 sm:py-20 bg-white border-y border-ocean-950/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-wrap items-end justify-between gap-3 mb-8">
-        <div class="max-w-2xl">
-          <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Qué hacemos</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-950 mt-2 tracking-tight">
-            Áreas de trabajo comunitario
-          </h2>
-        </div>
-        <p class="text-xs font-semibold text-ocean-900/60">Despliega solo el área que te interesa conocer</p>
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Qué hacemos</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-950 mt-2 tracking-tight">
+          Áreas de trabajo comunitario
+        </h2>
+        <p class="text-sm text-ocean-900/70 mt-1.5">
+          Desliza hacia el lado para recorrer nuestras 7 áreas de acción.
+        </p>
       </div>
 
-      <div class="grid gap-3 md:grid-cols-2">
-        {FOUNDATION.workAreas.map((area, idx) => (
-          <details
-            name="areas-accordion"
-            class="group rounded-2xl bg-sand-50 border border-ocean-950/10 transition-colors open:border-ocean-700/30"
-          >
-            <summary class="list-none cursor-pointer px-5 py-4 flex items-center justify-between gap-3 font-extrabold text-ocean-950 text-sm sm:text-base select-none">
-              <span class="flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  class:list={[
-                    "w-2.5 h-2.5 rounded-full shrink-0",
-                    idx % 4 === 0 && "bg-ocean-700",
-                    idx % 4 === 1 && "bg-violet-600",
-                    idx % 4 === 2 && "bg-pink-500",
-                    idx % 4 === 3 && "bg-amber-500",
-                  ]}
-                ></span>
-                <span>{area.title}</span>
-              </span>
-              <svg
-                class="w-5 h-5 shrink-0 text-ocean-900/70 transition-transform duration-200 group-open:rotate-180"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </summary>
-            <div class="px-5 pb-4 pt-2 border-t border-ocean-950/10">
-              <p class="text-sm text-ocean-900/85 leading-relaxed text-justify">{area.description}</p>
+      <!-- Riel horizontal: en celular swipe con imán; en PC barra horizontal arrastrable -->
+      <div
+        id="areas-rail"
+        class="areas-scrollbar flex gap-5 overflow-x-auto snap-x snap-proximity sm:snap-none pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 items-stretch"
+      >
+        {FOUNDATION.workAreas.map((area) => (
+          <article class="areas-card snap-start shrink-0 w-[82%] sm:w-[47%] lg:w-[calc((100%-2.5rem)/3)] rounded-2xl bg-sand-50 border border-ocean-950/10 overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sand-100 shrink-0">
+              <img
+                src={area.photo}
+                alt={area.title}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
             </div>
-          </details>
+
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-extrabold text-ocean-950 leading-snug">{area.title}</h3>
+              <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed text-justify flex-1">
+                {area.description}
+              </p>
+            </div>
+          </article>
         ))}
       </div>
 
@@ -389,6 +406,53 @@ const valueStyles = [
             : "mvh-tab flex-1 min-w-[96px] px-4 py-2.5 rounded-xl text-sm font-bold text-ocean-900 hover:bg-violet-100 transition-colors";
         });
         tabPanels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== targetId);
+        });
+      });
+    });
+
+    const valChips = document.querySelectorAll<HTMLButtonElement>(".val-chip");
+    const valPanels = document.querySelectorAll<HTMLElement>(".val-panel");
+    const valDetailBox = document.getElementById("val-detail-box");
+
+    const boxPalette = [
+      ["bg-ocean-100/80", "border-ocean-700/25"],
+      ["bg-violet-100/80", "border-violet-600/25"],
+      ["bg-pink-100/80", "border-pink-500/30"],
+      ["bg-amber-500/12", "border-amber-500/35"],
+    ];
+    const chipActiveClasses = [
+      ["ring-2", "ring-ocean-700", "border-ocean-700", "shadow-sm"],
+      ["ring-2", "ring-violet-600", "border-violet-600", "shadow-sm"],
+      ["ring-2", "ring-pink-500", "border-pink-500", "shadow-sm"],
+      ["ring-2", "ring-amber-500", "border-amber-500", "shadow-sm"],
+    ];
+    const allBoxClasses = boxPalette.flat();
+    const allActiveClasses = chipActiveClasses.flat();
+
+    valChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const targetId = chip.dataset.valTarget;
+        const colorIdx = Number(chip.dataset.colorIdx || 0) % 4;
+
+        valChips.forEach((c) => {
+          const active = c === chip;
+          const cIdx = Number(c.dataset.colorIdx || 0) % 4;
+          c.setAttribute("aria-selected", String(active));
+          c.classList.remove(...allActiveClasses, "opacity-85", "hover:opacity-100");
+          if (active) {
+            c.classList.add(...chipActiveClasses[cIdx]);
+          } else {
+            c.classList.add("opacity-85", "hover:opacity-100");
+          }
+        });
+
+        if (valDetailBox) {
+          valDetailBox.classList.remove(...allBoxClasses);
+          valDetailBox.classList.add(...boxPalette[colorIdx]);
+        }
+
+        valPanels.forEach((panel) => {
           panel.classList.toggle("hidden", panel.id !== targetId);
         });
       });
