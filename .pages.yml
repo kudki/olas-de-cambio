@@ -1,0 +1,74 @@
+media:
+  input: frontend/public/images/actividades
+  output: /images/actividades
+
+content:
+  - name: actividades
+    label: Actividades
+    type: collection
+    path: frontend/src/content/actividades
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [ title, published, date ]
+      primary: title
+      sort: [ date, title ]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título de la actividad
+        type: string
+        required: true
+      - name: published
+        label: Publicada en la página
+        type: boolean
+        default: true
+      - name: date
+        label: Fecha de publicación (la más reciente aparece en grande arriba)
+        type: date
+        required: true
+      - name: category
+        label: Categoría
+        type: select
+        default: Actividad
+        options:
+          values:
+            - Actividad
+            - Actividad · Navidad
+            - Taller · Ecológico
+            - Comunidad · Desfile
+            - Salida Comunitaria
+            - Noticia
+      - name: dateLabel
+        label: Texto de fecha visible (ej. "Navidad en Los Vilos", "21 de mayo")
+        type: string
+        required: false
+      - name: location
+        label: Lugar
+        type: string
+        default: "Los Vilos, Región de Coquimbo"
+      - name: summary
+        label: Resumen corto (se ve en la tarjeta pequeña)
+        type: text
+        required: true
+      - name: highlightQuote
+        label: Frase destacada (opcional, sale en recuadro violeta)
+        type: string
+        required: false
+      - name: afterHighlight
+        label: Párrafo después de la frase destacada (opcional)
+        type: text
+        required: false
+      - name: closingQuote
+        label: Frase de cierre en negrita (opcional)
+        type: string
+        required: false
+      - name: images
+        label: Fotos de la actividad (puedes subir varias a la vez)
+        type: image
+        options:
+          multiple: true
+      - name: body
+        label: Relato completo de la actividad
+        type: rich-text
