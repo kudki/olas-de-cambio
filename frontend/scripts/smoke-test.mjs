@@ -3,10 +3,14 @@ import path from "node:path";
 
 const dist = path.resolve(process.cwd(), "dist");
 const indexPath = path.join(dist, "index.html");
+const actividadesPath = path.join(dist, "actividades", "index.html");
 const adminPath = path.join(dist, "admin", "index.html");
 
 if (!fs.existsSync(indexPath)) {
   throw new Error("No se encontró dist/index.html. Ejecuta npm run build primero.");
+}
+if (!fs.existsSync(actividadesPath)) {
+  throw new Error("No se encontró dist/actividades/index.html.");
 }
 if (!fs.existsSync(adminPath)) {
   throw new Error("No se encontró dist/admin/index.html.");

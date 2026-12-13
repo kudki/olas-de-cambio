@@ -1,0 +1,362 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getPublishedActivities } from "../lib/activities";
+
+const activities = await getPublishedActivities();
+const categories = ["Todas", ...Array.from(new Set(activities.map((a) => a.category)))];
+---
+
+<Layout
+  title="Actividades — Fundación Olas de Cambio"
+  description="Historial completo de actividades, talleres, salidas comunitarias y encuentros de Fundación Olas de Cambio en Los Vilos."
+>
+  <section class="py-12 sm:py-16">
+    <div
+      id="archive-root"
+      class="max-w-6xl mx-auto px-4 sm:px-6"
+      data-activities={JSON.stringify(activities)}
+    >
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <a
+            href="/"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-700 hover:text-violet-600 underline underline-offset-4"
+          >
+            ← Volver a la página principal
+          </a>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-ocean-950 tracking-tight mt-3">
+            Todas nuestras <span class="brand-text-gradient">Actividades</span>
+          </h1>
+          <p class="text-ocean-900/75 mt-2 max-w-2xl">
+            Recorre el historial completo de talleres, salidas comunitarias y encuentros de Fundación Olas de Cambio ({activities.length} publicadas).
+          </p>
+        </div>
+      </div>
+
+      <!-- Filtros por categoría -->
+      <div class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filtrar por categoría">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-cat-filter={cat}
+            aria-pressed={idx === 0 ? "true" : "false"}
+            class:list={[
+              "cat-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors",
+              idx === 0
+                ? "bg-ocean-950 text-white border-ocean-950"
+                : "bg-white text-ocean-900 border-ocean-950/15 hover:bg-violet-100",
+            ]}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <!-- Grilla completa de actividades -->
+      <div id="archive-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {activities.map((item) => (
+          <article
+            data-category={item.category}
+            class="archive-card bg-white rounded-2xl border border-ocean-950/10 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
+          >
+            <div>
+              {item.images[0] && (
+                <button
+                  type="button"
+                  data-open-gallery={item.id}
+                  data-photo-index="0"
+                  aria-label={`Ver fotos de ${item.title}`}
+                  class="group relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-4 block bg-sand-100"
+                >
+                  <img
+                    src={item.images[0]}
+                    alt={item.title}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  {item.images.length > 1 && (
+                    <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-ocean-950/80 text-white text-xs font-bold backdrop-blur-xs">
+                      +{item.images.length - 1} fotos
+                    </span>
+                  )}
+                </button>
+              )}
+
+              <div class="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
+                <span class="text-ocean-700 bg-ocean-100 px-2.5 py-1 rounded-full">{item.category}</span>
+                <span class="text-ocean-900/60">{item.dateLabel}</span>
+              </div>
+
+              <h2 class="text-lg font-extrabold text-ocean-950 mt-3 leading-snug">{item.title}</h2>
+              <p class="text-xs font-semibold text-ocean-900/65 mt-1">{item.location}</p>
+              <p class="text-sm text-ocean-900/80 mt-2.5 leading-relaxed text-justify">{item.summary}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-ocean-950/10 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                data-open-story={item.id}
+                class="text-xs font-extrabold text-violet-600 hover:text-ocean-950 underline underline-offset-4"
+              >
+                Leer historia completa
+              </button>
+              {item.images.length > 0 && (
+                <button
+                  type="button"
+                  data-open-gallery={item.id}
+                  data-photo-index="0"
+                  class="text-xs font-bold text-ocean-700 hover:text-violet-600"
+                >
+                  Ver {item.images.length} fotos →
+                </button>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE HISTORIA COMPLETA -->
+  <div
+    id="story-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sm-title"
+    class="fixed inset-0 z-50 hidden bg-ocean-950/85 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center"
+  >
+    <div class="relative w-full max-w-3xl max-h-[88vh] bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-ocean-950/10 bg-sand-50">
+        <div class="min-w-0">
+          <span id="sm-category" class="text-[11px] font-extrabold uppercase tracking-wider text-coral-600"></span>
+          <h3 id="sm-title" class="text-lg sm:text-xl font-extrabold text-ocean-950 leading-snug"></h3>
+        </div>
+        <button
+          id="sm-close"
+          type="button"
+          aria-label="Cerrar historia"
+          class="w-9 h-9 rounded-full bg-ocean-950 text-white hover:bg-coral-600 flex items-center justify-center font-bold shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="sm-body" class="p-6 overflow-y-auto space-y-4 text-sm sm:text-[15px] text-ocean-900/85 leading-relaxed text-justify"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX DE FOTOS -->
+  <div
+    id="archive-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ar-lb-title"
+    class="fixed inset-0 z-50 hidden bg-ocean-950/92 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center"
+  >
+    <div class="relative w-full max-w-6xl bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-ocean-950/10 bg-sand-50">
+        <div class="min-w-0">
+          <h3 id="ar-lb-title" class="text-sm sm:text-base font-extrabold text-ocean-950 truncate"></h3>
+          <p id="ar-lb-counter" class="text-xs font-semibold text-ocean-900/65"></p>
+        </div>
+        <button
+          id="ar-lb-close"
+          type="button"
+          aria-label="Cerrar galería"
+          class="w-9 h-9 rounded-full bg-ocean-950 text-white hover:bg-coral-600 flex items-center justify-center font-bold shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="relative bg-ocean-950 flex items-center justify-center h-[65vh] sm:h-[82vh] max-h-[840px]">
+        <button
+          id="ar-lb-prev"
+          type="button"
+          aria-label="Foto anterior"
+          class="absolute left-3 z-10 w-11 h-11 rounded-full bg-white/90 text-ocean-950 hover:bg-white shadow-lg flex items-center justify-center font-extrabold text-xl"
+        >
+          ‹
+        </button>
+        <img id="ar-lb-img" src="" alt="" class="max-w-full max-h-full object-contain select-none" />
+        <button
+          id="ar-lb-next"
+          type="button"
+          aria-label="Foto siguiente"
+          class="absolute right-3 z-10 w-11 h-11 rounded-full bg-white/90 text-ocean-950 hover:bg-white shadow-lg flex items-center justify-center font-extrabold text-xl"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  interface ActivityItem {
+    id: string;
+    title: string;
+    category: string;
+    dateLabel: string;
+    location: string;
+    summary: string;
+    paragraphs: string[];
+    highlightQuote?: string;
+    afterHighlight?: string;
+    closingQuote?: string;
+    images: string[];
+  }
+
+  const root = document.getElementById("archive-root") as HTMLElement | null;
+  if (root) {
+    const activities: ActivityItem[] = JSON.parse(root.dataset.activities || "[]");
+    const filterBtns = root.querySelectorAll<HTMLButtonElement>(".cat-filter-btn");
+    const cards = root.querySelectorAll<HTMLElement>(".archive-card");
+
+    // Filtros por categoría
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.catFilter || "Todas";
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.className = active
+            ? "cat-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors bg-ocean-950 text-white border-ocean-950"
+            : "cat-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors bg-white text-ocean-900 border-ocean-950/15 hover:bg-violet-100";
+        });
+        cards.forEach((card) => {
+          const show = chosen === "Todas" || card.dataset.category === chosen;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+
+    // Modal de historia completa
+    const storyModal = document.getElementById("story-modal");
+    const smTitle = document.getElementById("sm-title");
+    const smCategory = document.getElementById("sm-category");
+    const smBody = document.getElementById("sm-body");
+    const smClose = document.getElementById("sm-close");
+
+    function escapeHtml(str: string): string {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function openStory(id: string) {
+      const item = activities.find((a) => a.id === id);
+      if (!item || !storyModal || !smTitle || !smCategory || !smBody) return;
+      smCategory.textContent = `${item.category} · ${item.dateLabel}`;
+      smTitle.textContent = item.title;
+      const parts: string[] = [];
+      if (item.location) {
+        parts.push(`<p class="text-xs font-bold text-ocean-700">${escapeHtml(item.location)}</p>`);
+      }
+      item.paragraphs.forEach((p) => parts.push(`<p>${escapeHtml(p)}</p>`));
+      if (item.highlightQuote) {
+        parts.push(
+          `<blockquote class="rounded-2xl bg-violet-100/75 border-l-4 border-violet-600 px-4 py-3 text-sm font-bold text-ocean-950">${escapeHtml(item.highlightQuote)}</blockquote>`
+        );
+      }
+      if (item.afterHighlight) parts.push(`<p>${escapeHtml(item.afterHighlight)}</p>`);
+      if (item.closingQuote) {
+        parts.push(`<p class="font-extrabold text-ocean-950">${escapeHtml(item.closingQuote)}</p>`);
+      }
+      if (item.images.length > 0) {
+        parts.push(
+          `<div class="pt-2"><button type="button" id="sm-open-photos" class="px-5 py-2.5 rounded-full bg-ocean-950 text-white text-xs font-bold hover:bg-violet-600">Ver ${item.images.length} fotos de esta actividad →</button></div>`
+        );
+      }
+      smBody.innerHTML = parts.join("");
+      storyModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      document.getElementById("sm-open-photos")?.addEventListener("click", () => {
+        closeStory();
+        openGallery(item.id, 0);
+      });
+    }
+
+    function closeStory() {
+      storyModal?.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    smClose?.addEventListener("click", closeStory);
+    storyModal?.addEventListener("click", (ev) => {
+      if (ev.target === storyModal) closeStory();
+    });
+
+    // Lightbox de fotos
+    const lightbox = document.getElementById("archive-lightbox");
+    const lbImg = document.getElementById("ar-lb-img") as HTMLImageElement | null;
+    const lbTitle = document.getElementById("ar-lb-title");
+    const lbCounter = document.getElementById("ar-lb-counter");
+    const lbClose = document.getElementById("ar-lb-close");
+    const lbPrev = document.getElementById("ar-lb-prev");
+    const lbNext = document.getElementById("ar-lb-next");
+
+    let currentGallery: ActivityItem | null = null;
+    let currentIndex = 0;
+
+    function updateLightbox() {
+      if (!currentGallery || !lbImg || !lbTitle || !lbCounter) return;
+      const imgs = currentGallery.images;
+      if (imgs.length === 0) return;
+      currentIndex = (currentIndex + imgs.length) % imgs.length;
+      lbImg.src = imgs[currentIndex];
+      lbImg.alt = `${currentGallery.title} — foto ${currentIndex + 1}`;
+      lbTitle.textContent = currentGallery.title;
+      lbCounter.textContent = `Foto ${currentIndex + 1} de ${imgs.length}`;
+    }
+
+    function openGallery(id: string, idx = 0) {
+      const found = activities.find((a) => a.id === id);
+      if (!found || found.images.length === 0 || !lightbox) return;
+      currentGallery = found;
+      currentIndex = idx;
+      updateLightbox();
+      lightbox.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      lbClose?.focus();
+    }
+
+    function closeGallery() {
+      lightbox?.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    lbClose?.addEventListener("click", closeGallery);
+    lbPrev?.addEventListener("click", () => {
+      currentIndex -= 1;
+      updateLightbox();
+    });
+    lbNext?.addEventListener("click", () => {
+      currentIndex += 1;
+      updateLightbox();
+    });
+    lightbox?.addEventListener("click", (ev) => {
+      if (ev.target === lightbox) closeGallery();
+    });
+    window.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        closeStory();
+        closeGallery();
+      }
+      if (lightbox && !lightbox.classList.contains("hidden")) {
+        if (ev.key === "ArrowLeft") {
+          currentIndex -= 1;
+          updateLightbox();
+        }
+        if (ev.key === "ArrowRight") {
+          currentIndex += 1;
+          updateLightbox();
+        }
+      }
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-open-story]").forEach((btn) => {
+      btn.addEventListener("click", () => openStory(btn.dataset.openStory || ""));
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-open-gallery]").forEach((btn) => {
+      btn.addEventListener("click", () => openGallery(btn.dataset.openGallery || "", Number(btn.dataset.photoIndex || 0)));
+    });
+  }
+</script>

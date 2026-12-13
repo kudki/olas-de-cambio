@@ -1,56 +1,12 @@
 ---
-import { getCollection } from "astro:content";
+import { getPublishedActivities } from "../lib/activities";
 
-interface ActivityView {
-  id: string;
-  title: string;
-  category: string;
-  dateLabel: string;
-  location: string;
-  summary: string;
-  paragraphs: string[];
-  highlightQuote?: string;
-  afterHighlight?: string;
-  closingQuote?: string;
-  images: string[];
-}
-
-const entries = await getCollection("actividades", ({ data }) => data.published !== false);
-
-const activities: ActivityView[] = entries
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .map((entry) => {
-    const rawBody = (entry.body || "").trim();
-    const paragraphs = rawBody
-      .split(/\n{2,}/)
-      .map((p) => p.replace(/\n+/g, " ").trim())
-      .filter(Boolean);
-
-    const formattedDate =
-      entry.data.dateLabel ||
-      entry.data.date.toLocaleDateString("es-CL", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      });
-
-    return {
-      id: entry.id,
-      title: entry.data.title,
-      category: entry.data.category,
-      dateLabel: formattedDate,
-      location: entry.data.location,
-      summary: entry.data.summary,
-      paragraphs: paragraphs.length > 0 ? paragraphs : [entry.data.summary],
-      highlightQuote: entry.data.highlightQuote,
-      afterHighlight: entry.data.afterHighlight,
-      closingQuote: entry.data.closingQuote,
-      images: entry.data.images,
-    };
-  });
-
-const featured = activities[0];
-const older = activities.slice(1);
+const allActivities = await getPublishedActivities();
+const totalCount = allActivities.length;
+// Portada fija: siempre 1 actividad destacada en grande + máximo 3 debajo
+const homeActivities = allActivities.slice(0, 4);
+const featured = homeActivities[0];
+const older = homeActivities.slice(1);
 ---
 
 {featured && (
@@ -58,7 +14,7 @@ const older = activities.slice(1);
     <div
       id="activities-root"
       class="max-w-6xl mx-auto px-4 sm:px-6"
-      data-activities={JSON.stringify(activities)}
+      data-activities={JSON.stringify(homeActivities)}
     >
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
@@ -234,6 +190,15 @@ const older = activities.slice(1);
           ))}
         </div>
       )}
+      <!-- Botón al archivo completo de actividades -->
+      <div class="mt-8 flex justify-center">
+        <a
+          href="/actividades"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-ocean-950/15 bg-sand-50 hover:bg-violet-100 text-ocean-950 text-sm font-extrabold transition-colors shadow-xs"
+        >
+          Ver todas las actividades ({totalCount}) →
+        </a>
+      </div>
     </div>
   </section>
 )}

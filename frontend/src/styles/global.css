@@ -200,8 +200,10 @@ html.dark select {
   border-color: rgba(255, 255, 255, 0.18);
 }
 
-html.dark .mvh-tab[aria-selected="true"] {
+html.dark .mvh-tab[aria-selected="true"],
+html.dark .cat-filter-btn[aria-pressed="true"] {
   background-color: #7c3aed;
+  border-color: #7c3aed;
   color: #ffffff;
 }
 
