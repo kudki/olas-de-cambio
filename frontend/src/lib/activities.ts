@@ -14,6 +14,32 @@ export interface ActivityView {
   images: string[];
 }
 
+export function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function formatInlineMarkdown(str: string): string {
+  const escaped = escapeHtml(str);
+  return escaped
+    .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-ocean-950">$1</strong>')
+    .replace(/\*(.+?)\*/g, '<strong class="font-bold text-ocean-950">$1</strong>')
+    .replace(/_(.+?)_/g, '<em class="italic">$1</em>');
+}
+
+export function renderActivityBlockHtml(block: string): string {
+  if (block.startsWith("### ")) {
+    return `<h4 class="text-base sm:text-lg font-extrabold text-ocean-950 pt-2 text-left">${formatInlineMarkdown(block.slice(4))}</h4>`;
+  }
+  if (block.startsWith("> ")) {
+    return `<blockquote class="rounded-2xl bg-violet-100/75 border-l-4 border-violet-600 px-4 py-3 text-sm font-bold text-ocean-950">${formatInlineMarkdown(block.slice(2))}</blockquote>`;
+  }
+  return `<p>${formatInlineMarkdown(block)}</p>`;
+}
+
 export async function getPublishedActivities(): Promise<ActivityView[]> {
   const entries = await getCollection("actividades", ({ data }) => data.published !== false);
 

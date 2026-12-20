@@ -241,6 +241,14 @@ const categories = ["Todas", ...Array.from(new Set(activities.map((a) => a.categ
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function formatSafeParagraph(str: string): string {
+      const escaped = escapeHtml(str);
+      return escaped
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-ocean-950">$1</strong>')
+        .replace(/\*(.+?)\*/g, '<strong class="font-bold text-ocean-950">$1</strong>')
+        .replace(/_(.+?)_/g, '<em class="italic">$1</em>');
+    }
+
     function openStory(id: string) {
       const item = activities.find((a) => a.id === id);
       if (!item || !storyModal || !smTitle || !smCategory || !smBody) return;
@@ -250,7 +258,19 @@ const categories = ["Todas", ...Array.from(new Set(activities.map((a) => a.categ
       if (item.location) {
         parts.push(`<p class="text-xs font-bold text-ocean-700">${escapeHtml(item.location)}</p>`);
       }
-      item.paragraphs.forEach((p) => parts.push(`<p>${escapeHtml(p)}</p>`));
+      item.paragraphs.forEach((p) => {
+        if (p.startsWith("### ")) {
+          parts.push(
+            `<h4 class="text-base sm:text-lg font-extrabold text-ocean-950 pt-2 text-left">${formatSafeParagraph(p.slice(4))}</h4>`
+          );
+        } else if (p.startsWith("> ")) {
+          parts.push(
+            `<blockquote class="rounded-2xl bg-violet-100/75 border-l-4 border-violet-600 px-4 py-3 text-sm font-bold text-ocean-950">${formatSafeParagraph(p.slice(2))}</blockquote>`
+          );
+        } else {
+          parts.push(`<p>${formatSafeParagraph(p)}</p>`);
+        }
+      });
       if (item.highlightQuote) {
         parts.push(
           `<blockquote class="rounded-2xl bg-violet-100/75 border-l-4 border-violet-600 px-4 py-3 text-sm font-bold text-ocean-950">${escapeHtml(item.highlightQuote)}</blockquote>`
