@@ -18,6 +18,9 @@ afterHighlight: >-
   abierta, cada barrera que hemos intentado derribar, cada sonrisa, cada
   experiencia compartida y cada familia que ha encontrado en Olas de Cambio un
   lugar donde sentirse acompañada.
+
+
+  Seis años sembrando inclusión, construyendo comunidad y transformando vidas.
 closingQuote: >-
   🌊 *Haciendo lo imposible posible. Porque todos somos responsables de la
   inclusión.* ❤️
@@ -106,13 +109,3 @@ Hoy seguimos siendo una organización que funciona gracias al voluntariado, las 
 Nuestro sueño sigue creciendo. Queremos llegar a más familias, ampliar nuestras oportunidades de participación y, algún día, contar con un espacio propio, accesible y acogedor, que sea un verdadero hogar para nuestra comunidad.
 
 Porque no buscamos que todos seamos iguales. Queremos que todas las personas tengan las mismas oportunidades de participar, disfrutar, aprender, compartir y sentirse parte.
-
-*Gracias a cada familia que ha confiado en nosotros. Gracias a quienes han estado desde el comienzo y a quienes se han sumado en el camino. Gracias por creer, acompañar y ayudarnos a seguir.*
-
-Hoy no solo celebramos seis años de existencia. Celebramos cada oportunidad abierta, cada barrera que hemos intentado derribar, cada sonrisa, cada experiencia compartida y cada familia que ha encontrado en Olas de Cambio un lugar donde sentirse acompañada.
-
-*¡Feliz sexto aniversario, Fundación Olas de Cambio!*
-
-Seis años sembrando inclusión, construyendo comunidad y transformando vidas.
-
-🌊 *Haciendo lo imposible posible. Porque todos somos responsables de la inclusión.* ❤️
